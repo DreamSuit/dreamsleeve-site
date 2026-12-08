@@ -163,18 +163,6 @@ export default function IntroLanding() {
         }
       }
 
-      // cursor aura — the electrode
-      if (mouse.active && !reduce) {
-        const g = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 120);
-        g.addColorStop(0, "rgba(70,224,210,0.18)");
-        g.addColorStop(1, "rgba(70,224,210,0)");
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(mouse.x, mouse.y, 120, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
       // particles riding the current toward the pointer
       const cy = h * 0.5;
       for (const pt of particles) {
