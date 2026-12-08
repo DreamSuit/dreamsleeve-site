@@ -27,7 +27,7 @@ export default function GateMechanism() {
       : "Nociceptor: firing toward the dorsal horn";
 
   return (
-    <section className="scrolly" ref={ref} style={{ height: "300vh" }}>
+    <section className="scrolly" ref={ref} style={{ height: "420vh" }}>
       <div className="scrolly__sticky">
         <div className="wrap ms-mech">
           <div className="ms-mech__copy">

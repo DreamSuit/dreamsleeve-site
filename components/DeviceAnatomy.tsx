@@ -43,7 +43,7 @@ export default function DeviceAnatomy() {
   const on = (k: string) => (act === k ? 1 : 0.28);
 
   return (
-    <section className="scrolly" ref={ref} style={{ height: "340vh" }} id="device">
+    <section className="scrolly" ref={ref} style={{ height: "480vh" }} id="device">
       <div className="scrolly__sticky">
         <div className="wrap ms-device">
           {/* ---- 3D forearm + sleeve ---- */}

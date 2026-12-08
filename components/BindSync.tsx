@@ -16,7 +16,7 @@ export default function BindSync() {
   }, [locked]);
 
   return (
-    <section className="scrolly" ref={ref} style={{ height: "280vh" }}>
+    <section className="scrolly" ref={ref} style={{ height: "400vh" }}>
       <div className="scrolly__sticky">
         <div className="wrap ms-bind">
           <span className="marker marker--current">Mechanism · visuo-haptic synchrony</span>

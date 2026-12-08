@@ -44,6 +44,11 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
   -webkit-text-size-adjust: 100%;
+  /* gentle snap: once the user stops near a section edge, ease it into frame.
+     `proximity` (not `mandatory`) means it only engages when you're already
+     close — so long sections and the scroll-scrubbed scrollytelling blocks
+     never trap the scroll mid-way. */
+  scroll-snap-type: y proximity;
 }
 
 body {
@@ -114,6 +119,16 @@ svg {
   position: relative;
   z-index: 1;
   padding-block: clamp(5rem, 11vw, 9rem);
+}
+
+/* Snap points: each top-level block frames itself just under the fixed nav
+   (scroll-padding-top handles the 5rem offset). Tall scroll-scrubbed blocks
+   only snap at their start, so `proximity` leaves their interior free. */
+.hero,
+.section,
+.scrolly,
+.footer {
+  scroll-snap-align: start;
 }
 
 .section__head {
@@ -286,6 +301,14 @@ h3 {
 }
 .nav__cta {
   display: inline-flex;
+  background: var(--bone);
+  border-color: var(--bone);
+  color: var(--ink);
+}
+.nav__cta:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--ink);
 }
 /* scroll progress — the shared clock advancing down the page */
 .nav__progress {
@@ -1158,6 +1181,7 @@ h3 {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+    scroll-snap-type: none;
   }
   *,
   *::before,

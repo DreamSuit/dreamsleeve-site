@@ -14,7 +14,7 @@ export default function TextureMechanism() {
   const wave = ease(seg(p, 0.3, 0.85));
 
   return (
-    <section className="scrolly" ref={ref} style={{ height: "300vh" }}>
+    <section className="scrolly" ref={ref} style={{ height: "420vh" }}>
       <div className="scrolly__sticky">
         <div className="wrap ms-mech ms-mech--rev">
           <div className="ms-mech__art">
