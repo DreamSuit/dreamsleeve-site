@@ -2451,3 +2451,49 @@ h3 {
     max-width: 30rem;
   }
 }
+
+/* =========================================================================
+   DESKTOP: larger, more prominent diagrams for the science + mechanism rows
+   ========================================================================= */
+@media (min-width: 1100px) {
+  /* wider stage so diagrams aren't boxed into the 1180 column */
+  .sci-grid,
+  .ms-mech,
+  .ms-device {
+    max-width: 1360px;
+  }
+
+  /* Science intro — bigger convergence graphic */
+  .sci-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(2.5rem, 5vw, 5.5rem);
+  }
+  .sci-grid .section__head {
+    max-width: 52ch;
+  }
+  .cc {
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  /* Gate / Texture — give the diagram the dominant share */
+  .ms-mech {
+    grid-template-columns: 0.6fr 1.4fr;
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+  .ms-mech--rev {
+    grid-template-columns: 1.4fr 0.6fr;
+  }
+  .ms-mech__copy {
+    max-width: 38ch;
+  }
+  .ms-mech__art .schematic {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Device — a touch more room for the arm */
+  .ms-device {
+    grid-template-columns: 1.22fr 0.9fr;
+  }
+}
