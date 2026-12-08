@@ -3,7 +3,6 @@ import Nav from "@/components/Nav";
 import Intro from "@/components/Intro";
 import ReplayIntro from "@/components/ReplayIntro";
 import SectionKeys from "@/components/SectionKeys";
-import DeckRequest from "@/components/DeckRequest";
 import ChannelConverge from "@/components/ChannelConverge";
 import SignalScope from "@/components/SignalScope";
 import DeviceAnatomy from "@/components/DeviceAnatomy";
@@ -209,9 +208,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ============================ INVEST CTA ========================= */}
-      <DeckRequest />
-
       {/* ============================= FOOTER ============================ */}
       <footer className="footer">
         <div className="wrap">
@@ -225,7 +221,6 @@ export default function Home() {
               <a href="#science">Science</a>
               <a href="#applications">Applications</a>
               <a href="#market">Market</a>
-              <a href="#invest">Investors</a>
               <ReplayIntro />
             </nav>
           </div>
