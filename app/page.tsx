@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Nav from "@/components/Nav";
 import Intro from "@/components/Intro";
 import ReplayIntro from "@/components/ReplayIntro";
@@ -258,9 +259,9 @@ export default function Home() {
             treatment claims. © 2026 DreamSleeve.
           </p>
           <div className="footer__legalnav">
-            <a href="/privacy">Privacy Policy</a>
+            <Link href="/privacy">Privacy Policy</Link>
             <span aria-hidden="true">·</span>
-            <a href="/terms">Terms of Service</a>
+            <Link href="/terms">Terms of Service</Link>
           </div>
         </div>
       </footer>

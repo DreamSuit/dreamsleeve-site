@@ -25,7 +25,7 @@ const SCENES: Scene[] = [
 ];
 const AUDIO_END = 96.6; // narration ends here; close plays as a short outro
 const TOTAL = 101.1;
-const AUDIO_SRC = "/walkthrough-vo.mp3";
+const AUDIO_SRC = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/walkthrough-vo.mp3`;
 const CONV_IN = 17.2;
 const CONV_OUT = 30.1;
 const SEEN_KEY = "ds-intro-seen";
