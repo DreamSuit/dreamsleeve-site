@@ -2,6 +2,7 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import Intro from "@/components/Intro";
 import ReplayIntro from "@/components/ReplayIntro";
+import SectionKeys from "@/components/SectionKeys";
 import DeckRequest from "@/components/DeckRequest";
 import ChannelConverge from "@/components/ChannelConverge";
 import SignalScope from "@/components/SignalScope";
@@ -26,6 +27,7 @@ export default function Home() {
     <>
       <Intro />
       <Nav />
+      <SectionKeys />
 
       {/* ============================== HERO ============================== */}
       <section id="top" className="hero">
