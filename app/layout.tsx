@@ -74,6 +74,17 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${bricolage.variable} ${spaceMono.variable}`}>
+      <head>
+        {/* Before first paint: if the intro hasn't been seen this session, hold a
+            solid backdrop over the page so the site never flashes before the
+            intro overlay mounts after hydration. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{if(sessionStorage.getItem('ds-intro-seen')!=='1'){document.documentElement.classList.add('intro-pending');}}catch(e){}})();",
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );

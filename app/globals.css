@@ -1175,6 +1175,20 @@ h3 {
    WALKTHROUGH — the narrated, timeline-driven video experience (/watch)
    ========================================================================= */
 
+/* First-visit cover: a solid backdrop painted before React hydrates, so the
+   site never flashes in the gap before the intro overlay (.wt) mounts. Sits
+   just below .wt (z 100) and is removed when the intro is dismissed. */
+html.intro-pending {
+  overflow: hidden;
+}
+html.intro-pending body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: var(--ink);
+}
+
 .wt {
   position: fixed;
   inset: 0;
@@ -1996,6 +2010,29 @@ h3 {
     align-content: start;
     padding-top: 5.5rem;
   }
+  /* Device anatomy: on phones show only the step the user has scrolled to —
+     the others are hidden, so scrolling the sticky stage steps through them
+     one at a time. */
+  #device .ms-spec {
+    display: none;
+  }
+  #device .ms-spec.is-active {
+    display: grid;
+    opacity: 1;
+    min-height: 5.5rem;
+    animation: msSpecIn 0.45s var(--ease) both;
+  }
+}
+
+@keyframes msSpecIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (max-width: 560px) {
@@ -2181,6 +2218,11 @@ h3 {
   place-items: center;
   background: var(--ink);
   overflow: hidden;
+  animation: landingFade 0.9s var(--ease) both;
+}
+@keyframes landingFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 .landing__canvas {
   position: absolute;

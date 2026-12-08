@@ -46,9 +46,16 @@ export default function Nav() {
             Market
           </a>
         </nav>
-        <a className="btn btn--ghost nav__cta" href="#device">
+        <button
+          type="button"
+          className="btn btn--ghost nav__cta"
+          onClick={() => {
+            setOpen(false);
+            window.dispatchEvent(new Event("ds-replay-intro"));
+          }}
+        >
           See how it works
-        </a>
+        </button>
         <button
           className="nav__toggle"
           aria-expanded={open}

@@ -91,6 +91,9 @@ export default function Intro() {
       setVisible(true);
       window.scrollTo(0, 0);
       document.body.style.overflow = "hidden";
+    } else {
+      // Pre-paint cover was never added when seen, but clear it defensively.
+      document.documentElement.classList.remove("intro-pending");
     }
     const onReplay = () => {
       audioPlayingRef.current = false;
@@ -172,6 +175,7 @@ export default function Intro() {
     if (audioRef.current) audioRef.current.pause();
     setClosing(true);
     document.body.style.overflow = "";
+    document.documentElement.classList.remove("intro-pending");
     try {
       sessionStorage.setItem(SEEN_KEY, "1");
     } catch {}
