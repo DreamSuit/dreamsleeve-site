@@ -3,6 +3,7 @@ import Nav from "@/components/Nav";
 import Intro from "@/components/Intro";
 import ReplayIntro from "@/components/ReplayIntro";
 import DeckRequest from "@/components/DeckRequest";
+import ChannelConverge from "@/components/ChannelConverge";
 import SignalScope from "@/components/SignalScope";
 import DeviceAnatomy from "@/components/DeviceAnatomy";
 import GateMechanism from "@/components/GateMechanism";
@@ -62,7 +63,7 @@ export default function Home() {
 
       {/* ====================== SCIENCE (intro) ========================== */}
       <section id="science" className="section section--tight">
-        <div className="wrap">
+        <div className="wrap sci-grid">
           <div className="section__head" style={{ marginBottom: 0 }}>
             <span className="marker marker--current">Channel A + B</span>
             <h2 className="h2">Two signals. One nervous system. No gap.</h2>
@@ -76,6 +77,7 @@ export default function Home() {
               embodied experience.
             </p>
           </div>
+          <ChannelConverge />
         </div>
       </section>
 

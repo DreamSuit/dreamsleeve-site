@@ -2410,3 +2410,44 @@ h3 {
     width: 100%;
   }
 }
+
+/* =========================================================================
+   SCIENCE INTRO — two-channel convergence graphic
+   ========================================================================= */
+.sci-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+.sci-grid .section__head {
+  max-width: 54ch;
+}
+.cc {
+  width: 100%;
+}
+.cc__svg {
+  width: 100%;
+  height: auto;
+}
+.cc__pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ccPulse 2.8s var(--ease) infinite;
+}
+.cc__pulse--2 {
+  animation-delay: 1.4s;
+}
+@keyframes ccPulse {
+  0% { transform: scale(0.65); opacity: 0.6; }
+  70% { transform: scale(1.9); opacity: 0; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+@media (max-width: 900px) {
+  .sci-grid {
+    grid-template-columns: 1fr;
+  }
+  .cc {
+    max-width: 30rem;
+  }
+}
