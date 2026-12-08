@@ -96,17 +96,32 @@ export default function Intro() {
       document.documentElement.classList.remove("intro-pending");
     }
     const onReplay = () => {
+      // Dispatched synchronously from a click (the "See how it works" CTA),
+      // so we can start playback straight away — no second "Begin" gesture.
       audioPlayingRef.current = false;
       setClosing(false);
-      setStarted(false);
+      setStarted(true);
       setMuted(false);
       setT(0);
       tRef.current = 0;
+      baseTRef.current = 0;
+      baseNowRef.current = performance.now();
       lastSetRef.current = -1;
       progressRef.current = 0;
       setVisible(true);
       window.scrollTo(0, 0);
       document.body.style.overflow = "hidden";
+      const a = audioRef.current;
+      if (a) {
+        a.muted = false;
+        a.currentTime = 0;
+        a.play().then(
+          () => { audioPlayingRef.current = true; },
+          () => { audioPlayingRef.current = false; }, // fall back to internal clock
+        );
+      }
+      stopLoop();
+      rafRef.current = requestAnimationFrame(loop);
     };
     window.addEventListener("ds-replay-intro", onReplay);
     return () => window.removeEventListener("ds-replay-intro", onReplay);
@@ -194,7 +209,7 @@ export default function Intro() {
     document.body.style.overflow = "";
   }, []);
 
-  if (!mounted || !visible) return null;
+  if (!mounted) return null;
 
   const activeIndex = (() => {
     let idx = 0;
@@ -213,9 +228,13 @@ export default function Intro() {
   for (const c of CAPTIONS) if (t >= c.t) activeCaption = c.text;
 
   return (
-    <div className={`wt intro${closing ? " is-closing" : ""}`} role="dialog" aria-label="Intro">
+    <>
+      {/* Stays mounted across visible/hidden so a replay click can call
+          play() within its own user gesture (no second "Begin" needed). */}
       <audio ref={audioRef} src={AUDIO_SRC} preload="auto" playsInline />
 
+      {visible && (
+      <div className={`wt intro${closing ? " is-closing" : ""}`} role="dialog" aria-label="Intro">
       <div className="wt__stage">
         {/* 1 · INTRO */}
         <section className="vscene vscene--center" data-active={on("intro")}>
@@ -437,5 +456,7 @@ export default function Intro() {
         )}
       </div>
     </div>
+      )}
+    </>
   );
 }
