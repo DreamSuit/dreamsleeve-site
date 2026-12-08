@@ -9,6 +9,7 @@ import DeviceAnatomy from "@/components/DeviceAnatomy";
 import GateMechanism from "@/components/GateMechanism";
 import TextureMechanism from "@/components/TextureMechanism";
 import BindSync from "@/components/BindSync";
+import ClinicalSession from "@/components/ClinicalSession";
 import { Glyph } from "@/components/icons";
 
 const APPLICATIONS = [
@@ -89,35 +90,7 @@ export default function Home() {
       {/* ============================ SESSION ============================ */}
       <section id="session" className="section">
         <div className="wrap">
-          <div className="session">
-            <div className="session__title">The clinical session</div>
-            <ol className="steps">
-              <li className="step">
-                <span className="step__n">01</span>
-                <span className="step__label">Fitting &amp; Calibration</span>
-                <span className="step__bar" />
-              </li>
-              <li className="step">
-                <span className="step__n">02</span>
-                <span className="step__label">
-                  Antiseptic Prep &amp; Shield Charge
-                </span>
-                <span className="step__bar" />
-              </li>
-              <li className="step">
-                <span className="step__n">03</span>
-                <span className="step__label">
-                  Shield Strike &amp; Injection Window
-                </span>
-                <span className="step__bar" />
-              </li>
-              <li className="step">
-                <span className="step__n">04</span>
-                <span className="step__label">Victory Cascade</span>
-                <span className="step__bar" />
-              </li>
-            </ol>
-          </div>
+          <ClinicalSession />
         </div>
       </section>
 

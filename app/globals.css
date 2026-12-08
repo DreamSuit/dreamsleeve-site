@@ -552,6 +552,16 @@ h3 {
   background: var(--ink);
   padding: 1.5rem 1.35rem 1.75rem;
   position: relative;
+  /* reveal start state — staggered in once the session scrolls into view */
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i, 0) * 0.12s);
+}
+.session.is-active .step {
+  opacity: 1;
+  transform: translateY(0);
 }
 .step__n {
   font-family: var(--font-mono);
@@ -559,20 +569,91 @@ h3 {
   color: var(--current);
   display: block;
   margin-bottom: 2.5rem;
+  transition: color 0.4s ease, text-shadow 0.4s ease;
+}
+/* each number flares as the current pulse charges its step */
+.session.is-active .step__n {
+  animation: stepGlow 0.9s ease both;
+  animation-delay: calc(0.5s + var(--i, 0) * 0.45s);
+}
+@keyframes stepGlow {
+  0% {
+    color: var(--current);
+    text-shadow: none;
+  }
+  40% {
+    color: #eafffb;
+    text-shadow: 0 0 14px var(--current);
+  }
+  100% {
+    color: var(--current);
+    text-shadow: 0 0 6px rgba(70, 224, 210, 0.5);
+  }
 }
 .step__label {
   font-weight: 600;
   font-size: 1.05rem;
   line-height: 1.2;
 }
+/* the rail: a dim track that charges with current in sequence */
 .step__bar {
   position: absolute;
   left: 0;
   bottom: 0;
   height: 2px;
   width: 100%;
-  background: linear-gradient(90deg, var(--current), transparent);
-  opacity: 0.4;
+  background: var(--line);
+  overflow: hidden;
+}
+.step__fill {
+  position: absolute;
+  inset: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--current), rgba(70, 224, 210, 0.35));
+  box-shadow: 0 0 10px var(--current);
+}
+.session.is-active .step__fill {
+  animation: stepFill 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: calc(0.5s + var(--i, 0) * 0.45s);
+}
+@keyframes stepFill {
+  to {
+    transform: scaleX(1);
+  }
+}
+/* a bright pulse rides the leading edge of each charge */
+.step__pulse {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 999px;
+  background: #eafffb;
+  box-shadow: 0 0 12px 3px var(--current);
+  opacity: 0;
+}
+.session.is-active .step__pulse {
+  animation: stepPulse 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: calc(0.5s + var(--i, 0) * 0.45s);
+}
+@keyframes stepPulse {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
 }
 
 /* =========================================================================
