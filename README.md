@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DreamSleeve — landing page
 
-## Getting Started
+A Next.js (App Router) marketing site for **DreamSleeve**, the synchronized dual-haptic
+wearable that gates needle pain and turns the shot into a boss fight.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build
+npm start       # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Design system
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Built to a bespoke identity rather than a template — the look is driven by the
+product itself: two physiologic signals under one clock.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **The one bold moment** — `components/SignalScope.tsx` renders an animated
+  oscilloscope. The *current* (TENS, cyan) and *texture* (piezo, amber) traces
+  begin out of phase and lock into a single merged signal over ~3s, visualizing
+  the headline claim. Honors `prefers-reduced-motion` (renders the locked state
+  instantly).
+- **Palette** — deep-indigo clinical base; two signal accents that carry meaning
+  (`--current` cyan, `--texture` amber); one villain hue (`--pulse` magenta)
+  scoped to the Game section, giving the page a tonal arc from clinical → arcade
+  → market.
+- **Type** — Bricolage Grotesque (display + body) and Space Mono (telemetry,
+  leaderboard, stats only — a device readout, not decorative labels).
+- **Structure** — numbered markers appear only where the content is a genuine
+  sequence (the 4 session steps, the 3-step flywheel). Everything else is
+  unnumbered.
 
-## Learn More
+All copy is taken verbatim from the DreamSleeve content source.
 
-To learn more about Next.js, take a look at the following resources:
+## Files
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `app/page.tsx` — all sections (server component)
+- `app/globals.css` — the full design system (flat, single-class selectors)
+- `components/` — `Nav`, `SignalScope`, `GameSelector`, `icons`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npx vercel        # preview
+npx vercel --prod # production
+```
