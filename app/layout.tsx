@@ -15,15 +15,51 @@ const spaceMono = Space_Mono({
   display: "swap",
 });
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  "https://dreamsuit.github.io/dreamsleeve-site";
+const TITLE = "DreamSleeve — Synchronized dual-haptic embodiment";
+const DESCRIPTION =
+  "DreamSleeve fuses neurostimulation and piezo-haptic texture into a single signal the nervous system can't tell from reality, gating the pain before the needle lands — from a child's first vaccine to an adult's weekly GLP-1 pen.";
+const OG_IMAGE = `${SITE_URL}/og.png`;
+
 export const metadata: Metadata = {
-  title: "DreamSleeve — Synchronized dual-haptic embodiment",
-  description:
-    "DreamSleeve fuses neurostimulation and piezo-haptic texture into a single signal the nervous system can't tell from reality, gating the pain before the needle lands.",
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  applicationName: "DreamSleeve",
+  keywords: [
+    "DreamSleeve",
+    "needle pain",
+    "TENS",
+    "piezo haptics",
+    "vaccine anxiety",
+    "GLP-1",
+    "wearable",
+    "visuo-haptic",
+  ],
+  alternates: { canonical: SITE_URL },
   openGraph: {
-    title: "DreamSleeve — Synchronized dual-haptic embodiment",
-    description:
-      "Two signals. One nervous system. No gap. A wearable that turns the needle into a boss fight.",
     type: "website",
+    siteName: "DreamSleeve",
+    title: "Two signals. One nervous system. No gap.",
+    description: DESCRIPTION,
+    url: SITE_URL,
+    locale: "en_US",
+    images: [
+      {
+        url: OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "DreamSleeve — Two signals. One nervous system. No gap.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Two signals. One nervous system. No gap.",
+    description: DESCRIPTION,
+    images: [OG_IMAGE],
   },
 };
 
