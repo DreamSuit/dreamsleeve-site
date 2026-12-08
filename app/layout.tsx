@@ -73,7 +73,11 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${spaceMono.variable}`}>
+    <html
+      lang="en"
+      className={`${bricolage.variable} ${spaceMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         {/* Before first paint: if the intro hasn't been seen this session, hold a
             solid backdrop over the page so the site never flashes before the
