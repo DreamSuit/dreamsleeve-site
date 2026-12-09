@@ -76,6 +76,13 @@ export default function GateMechanism() {
               <path id="ab" d="M598 143H328" stroke="var(--line-strong)" strokeWidth="2" fill="none" />
               <path d="M598 143H328" className="flow" stroke="var(--current)" strokeWidth="2.4"
                 fill="none" opacity={lerp(0.15, 1, tensOn)} />
+              {/* discrete action potentials racing the Aβ fiber to the gate */}
+              <g opacity={tensOn}>
+                {[0, 0.5, 1].map((d) => (
+                  <circle key={d} className="gate-spike gate-spike--ab" cx="598" cy="143" r="3.2"
+                    fill="var(--current)" style={{ animationDelay: `${d}s` }} />
+                ))}
+              </g>
               {/* branch to inhibitory interneuron */}
               <path d="M360 143c-20 0-30 30-40 48" stroke="var(--current)" strokeWidth="1.4"
                 fill="none" opacity={lerp(0.1, 0.9, tensOn)} />
@@ -89,6 +96,14 @@ export default function GateMechanism() {
               <path d="M598 258H328" stroke="var(--line-strong)" strokeWidth="2" fill="none" />
               <path d="M598 258H328" className="flow" stroke="var(--pulse)" strokeWidth="2.4"
                 fill="none" opacity={blocked > 0.5 ? 0.12 : lerp(0.3, 1, needleIn)} />
+              {/* sharp-pain spikes travelling toward the gate — snuffed once the
+                  gate closes (they pile up and stop at the shutter) */}
+              <g opacity={blocked > 0.5 ? 0.15 : needleIn}>
+                {[0, 0.45, 0.9].map((d) => (
+                  <circle key={d} className="gate-spike gate-spike--noc" cx="598" cy="258" r="3.4"
+                    fill="var(--pulse)" style={{ animationDelay: `${d}s` }} />
+                ))}
+              </g>
               {blocked > 0.4 && (
                 <g transform="translate(340 258)" opacity={blocked}>
                   <line x1="-7" y1="-7" x2="7" y2="7" stroke="var(--pulse)" strokeWidth="2.2" />

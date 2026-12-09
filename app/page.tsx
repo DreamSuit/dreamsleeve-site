@@ -32,13 +32,13 @@ export default function Home() {
       <section id="top" className="hero">
         <div className="wrap hero__grid">
           <div>
-            <h1 className="hero__title">Synchronized dual-haptic embodiment.</h1>
+            <h1 className="hero__title">Power Up Your Protection</h1>
             <p className="hero__lede lede">
-              Every rival soothes with one trick: a buzz, a cartoon, a trickle
-              of current. DreamSleeve fuses neurostimulation and piezo-haptic
-              texture into a single signal the nervous system can&rsquo;t tell
-              from reality, gating the pain before the needle lands, from a
-              child&rsquo;s first vaccine to an adult&rsquo;s weekly GLP-1 pen.
+              The DreamSleeve Pediatric Procedural Comfort System is a
+              dual-haptic wearable device that merges clinical neurostimulation
+              with interactive play to eliminate needle anxiety, prevent muscle
+              guarding, and empower patients to take control of their health and
+              wellness.
             </p>
             <div className="hero__actions">
               <a className="btn btn--primary" href="#device">
@@ -66,20 +66,37 @@ export default function Home() {
       {/* ====================== SCIENCE (intro) ========================== */}
       <section id="science" className="section section--tight">
         <div className="wrap sci-grid">
-          <div className="section__head" style={{ marginBottom: 0 }}>
+          <div className="sci-grid__head section__head" style={{ marginBottom: 0 }}>
             <span className="marker marker--current">Channel A + B</span>
-            <h2 className="h2">Two signals. One nervous system. No gap.</h2>
-            <p className="lede" style={{ marginTop: "1.25rem" }}>
-              The objective: mitigate procedure-related needle distress, acute
-              procedural anxiety, and somatic muscle guarding across routine
-              pediatric immunizations and adult self-injections alike, including
-              GLP-1 regimens and insulin for Type 1 Diabetes. DreamSleeve runs
-              two physiologic channels in lockstep under a sub-5-millisecond sync
-              budget, turning a passive medical encounter into an active,
-              embodied experience.
+            <h2 className="h2">
+              Neurobiology Over Distraction: How Dual-Layer Somatosensory Gating
+              Closes the Door on Pain.
+            </h2>
+          </div>
+          <div className="sci-grid__figure">
+            <ChannelConverge />
+          </div>
+          <div className="sci-grid__body">
+            <p className="lede">
+              Traditional medical toys and buzzing gadgets rely purely on
+              superficial distraction. But when a patient tenses in anticipation
+              of a needle, their clenched muscles create resistance, tissue
+              micro-tearing, and prolonged post-procedure trauma. The DreamSleeve
+              solves the biological root cause leveraging Melzack and Wall&rsquo;s
+              Gate Control Theory of Pain by using embedded TENS arrays across the
+              deltoid, biceps, and triceps that deliver gentle micro-currents to
+              high-density A large-fiber nerves, flooding the somatosensory cortex
+              with pleasant, organized tactile signals. This effectively slams
+              shut the presynaptic neural gates in the dorsal horn of the spinal
+              cord, blocking slow, sharp C fiber pain signals from ever reaching
+              conscious awareness. At the same time, auxiliary piezoelectric
+              surface actuators fire high-frequency mechanical transients creating
+              a buzzing, crackling sensation on the skin that provides a 1-to-1
+              physical analog to the energy shield charging on screen. Bony
+              landmark alignment and failsafe architecture ensures the currents
+              are delivered safely and can be stopped quickly.
             </p>
           </div>
-          <ChannelConverge />
         </div>
       </section>
 
@@ -141,12 +158,15 @@ export default function Home() {
         <div className="wrap">
           <div className="section__head">
             <span className="marker marker--current">The wedge</span>
-            <h2 className="h2">Why this wins, and why now</h2>
+            <h2 className="h2">
+              Unlocking Scalable Healthcare Delivery &amp; Transforming Clinic
+              Economics
+            </h2>
             <p className="lede" style={{ marginTop: "1.25rem" }}>
-              The enabling pieces (low-latency piezo arrays, flexible electrode
-              fabric, and on-device sync) only recently got small, cheap, and
-              safe enough to wear on a child&rsquo;s arm. DreamSleeve is the first
-              to put them under one clock.
+              Starting as an immediate solution for pediatric vaccine hesitancy,
+              the DreamSleeve expands into a multi-segment platform across
+              outpatient clinics, procedure-based hospital wards, community
+              retail pharmacies, and adult chronic self-injection markets.
             </p>
           </div>
 
@@ -194,9 +214,9 @@ export default function Home() {
               </div>
             </div>
             <div className="stat">
-              <div className="stat__n">1 in 4</div>
+              <div className="stat__n">1 in 2</div>
               <div className="stat__label">
-                Young adults fear needles{" "}
+                Children fear needles{" "}
                 <i className="stat__src">meta-analysis, 2019</i>
               </div>
             </div>
@@ -224,6 +244,10 @@ export default function Home() {
               <ReplayIntro />
             </nav>
           </div>
+          <ul className="footer__status">
+            <li>Applying for NIH SBIR grant</li>
+            <li>Planning Clinical Pilots at Leading Outpatient Practices</li>
+          </ul>
           <p className="footer__legal">
             DreamSleeve is positioned as a General Wellness product under FDA
             policy for comfort, relaxation, and sensory soothing; it is not a

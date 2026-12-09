@@ -44,6 +44,11 @@ export default function TextureMechanism() {
                       d={`M${x - 34} 120Q${x} ${120 + press * 46} ${x + 34} 120`}
                       stroke="var(--texture)" strokeWidth="1.2" fill="none"
                       opacity={press * wave * 0.7} />
+                    {/* pressure wave radiating from the contact point */}
+                    <circle className="tex-ripple" cx={x} cy={120} r="8" fill="none"
+                      stroke="var(--texture)" strokeWidth="1.1"
+                      opacity={press * wave}
+                      style={{ animationDelay: `${(i % 5) * 0.26}s` }} />
                   </g>
                 );
               })}
@@ -54,6 +59,9 @@ export default function TextureMechanism() {
                 const on = ease(seg(p, r.on[0], r.on[1]));
                 return (
                   <g key={r.label} opacity={0.3 + on * 0.7}>
+                    {/* firing halo — expands outward as the receptor registers */}
+                    <circle className="tex-recep" cx={r.x} cy={r.y} r="8" fill="none"
+                      stroke="var(--texture)" strokeWidth="1.3" opacity={on * 0.9} />
                     <circle cx={r.x} cy={r.y} r={7 + on * 3}
                       fill="none" stroke="var(--texture)" strokeWidth="1.6"
                       style={{ filter: on > 0.6 ? "drop-shadow(0 0 6px var(--texture))" : "none" }} />

@@ -1079,6 +1079,30 @@ h3 {
   text-transform: uppercase;
   color: var(--mute);
 }
+.footer__status {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin: 0 0 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--current);
+}
+.footer__status li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.footer__status li::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--current);
+}
 .footer__legal {
   color: var(--mute);
   font-size: 0.85rem;
@@ -1807,6 +1831,67 @@ html.intro-pending body::before {
   }
 }
 
+/* discrete action-potential packets racing a (horizontal) fibre to the gate */
+.gate-spike {
+  animation: gateSpike 1.5s linear infinite;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+.gate-spike--ab {
+  color: var(--current);
+}
+.gate-spike--noc {
+  color: var(--pulse);
+}
+@keyframes gateSpike {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  86% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-262px);
+    opacity: 0;
+  }
+}
+
+/* piezo pressure wave radiating from each actuator contact point */
+.tex-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: texRipple 2.1s ease-out infinite;
+}
+@keyframes texRipple {
+  0% {
+    transform: scale(0.35);
+  }
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+/* mechanoreceptor firing halo */
+.tex-recep {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: texRecep 1.8s ease-out infinite;
+}
+@keyframes texRecep {
+  0% {
+    transform: scale(0.6);
+  }
+  70%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
 /* ---- device anatomy ---- */
 .ms-device {
   display: grid;
@@ -2068,6 +2153,14 @@ html.intro-pending body::before {
 @media (prefers-reduced-motion: reduce) {
   .flow {
     animation: none;
+  }
+  .gate-spike,
+  .tex-ripple,
+  .tex-recep {
+    animation: none;
+  }
+  .gate-spike {
+    opacity: 0 !important;
   }
 }
 
@@ -2563,9 +2656,22 @@ html.intro-pending body::before {
    ========================================================================= */
 .sci-grid {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: center;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "head"
+    "figure"
+    "body";
+  gap: clamp(1.75rem, 4vw, 2.75rem);
+  align-items: start;
+}
+.sci-grid__head {
+  grid-area: head;
+}
+.sci-grid__figure {
+  grid-area: figure;
+}
+.sci-grid__body {
+  grid-area: body;
 }
 .sci-grid .section__head {
   max-width: 54ch;
@@ -2610,16 +2716,38 @@ html.intro-pending body::before {
     max-width: 1360px;
   }
 
-  /* Science intro — bigger convergence graphic */
-  .sci-grid {
-    grid-template-columns: 0.9fr 1.1fr;
-    gap: clamp(2.5rem, 5vw, 5.5rem);
+  /* Science intro — heading + diagram share the top row; the long body
+     explanation flows beneath in multiple columns so nothing scrolls off. */
+  .section--tight {
+    padding-block: clamp(2.5rem, 5vw, 4rem) 0;
   }
-  .sci-grid .section__head {
-    max-width: 52ch;
+  .sci-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "head   figure"
+      "body   body";
+    column-gap: clamp(2.5rem, 5vw, 5.5rem);
+    row-gap: clamp(1.25rem, 2.2vw, 2rem);
+    align-items: center;
+  }
+  .sci-grid__head {
+    max-width: 22ch;
+  }
+  .sci-grid__head .h2 {
+    font-size: clamp(2rem, 3.5vw, 2.9rem);
+    line-height: 1.04;
+  }
+  .sci-grid__figure {
+    align-self: center;
+  }
+  .sci-grid__body .lede {
+    columns: 20rem 3;
+    column-gap: clamp(2rem, 3vw, 3.5rem);
+    max-width: none;
+    margin: 0;
   }
   .cc {
-    max-width: 720px;
+    max-width: 620px;
     margin-inline: auto;
   }
 
@@ -2642,5 +2770,127 @@ html.intro-pending body::before {
   /* Device — a touch more room for the arm */
   .ms-device {
     grid-template-columns: 1.22fr 0.9fr;
+  }
+}
+
+/* =========================================================================
+   CONSENT BANNER
+   Sits above the nav (z 50) but below the intro overlay (z 90/100), so it
+   stays hidden during the intro experience and appears once the page is live.
+   ========================================================================= */
+
+.consent {
+  position: fixed;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(1rem, 3vw, 1.75rem);
+  z-index: 80;
+  display: flex;
+  justify-content: center;
+  animation: consent-in 0.5s var(--ease) both;
+}
+
+.consent__inner {
+  width: 100%;
+  max-width: 44rem;
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  padding: 1rem 1.15rem 1rem 1.35rem;
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px -20px rgba(0, 0, 0, 0.7);
+}
+
+.consent__copy {
+  flex: 1;
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+.consent__copy a {
+  color: var(--current);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.consent__actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.consent__btn {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.6rem 1rem;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease),
+    color 0.2s var(--ease), transform 0.1s var(--ease);
+}
+
+.consent__btn:active {
+  transform: translateY(1px);
+}
+
+.consent__btn--ghost {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--mute);
+}
+
+.consent__btn--ghost:hover {
+  border-color: var(--bone);
+  color: var(--bone);
+}
+
+.consent__btn--accept {
+  background: var(--current);
+  color: var(--current-ink);
+  font-weight: 700;
+}
+
+.consent__btn--accept:hover {
+  background: color-mix(in srgb, var(--current) 85%, white);
+}
+
+.consent__btn:focus-visible {
+  outline: 2px solid var(--current);
+  outline-offset: 2px;
+}
+
+@keyframes consent-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 560px) {
+  .consent__inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+  }
+  .consent__actions {
+    justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .consent {
+    animation: none;
   }
 }

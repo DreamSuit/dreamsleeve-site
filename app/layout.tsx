@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Space_Mono } from "next/font/google";
 import "./globals.css";
+import ConsentBanner from "@/components/ConsentBanner";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -69,6 +70,43 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+// Structured data so search engines and social crawlers understand the
+// product and brand behind the page. Rendered once in <head> via a JSON-LD
+// script tag below.
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: "DreamSleeve",
+      url: SITE_URL,
+      logo: OG_IMAGE,
+      description: DESCRIPTION,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "DreamSleeve",
+      description: DESCRIPTION,
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      inLanguage: "en-US",
+    },
+    {
+      "@type": "Product",
+      "@id": `${SITE_URL}/#product`,
+      name: "DreamSleeve",
+      brand: { "@id": `${SITE_URL}/#organization` },
+      category: "Wearable wellness device",
+      description:
+        "A synchronized dual-haptic wearable that fuses neurostimulation (TENS) and piezo-haptic texture into a single signal, gating needle pain before the injection lands.",
+      image: OG_IMAGE,
+      url: SITE_URL,
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -88,8 +126,15 @@ export default function RootLayout({
               "(function(){try{if(sessionStorage.getItem('ds-intro-seen')!=='1'){document.documentElement.classList.add('intro-pending');}}catch(e){}})();",
           }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
+        />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <ConsentBanner />
+      </body>
     </html>
   );
 }
